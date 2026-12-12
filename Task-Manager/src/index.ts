@@ -3,7 +3,7 @@ import cors from "cors";
 import tasksRouter from "./routes/tasks.routes";
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(cors());
 
