@@ -19,13 +19,13 @@
 
 ## Overview
 
-A small full-stack task manager for an internal team, written as a technical test. The scope is deliberately narrow — create, complete and delete tasks — so the focus is on how the pieces fit: strict TypeScript on both sides, the same validation language (Zod) on the client and the API, and server state handled by TanStack Query instead of hand-written loading flags.
+A small full-stack task manager for an internal team, written as a technical test. The scope is deliberately narrow — create, complete and delete tasks — so the focus is on how the pieces fit: strict TypeScript on both sides, Zod validation at the API boundary, and server state handled by TanStack Query instead of hand-written loading flags.
 
 <img alt="Task Manager board with four tasks, one marked as done" src="docs/assets/screenshot.png" width="100%">
 
 ## Features
 
-- Create a task with a title and a description; both are validated before the request leaves the browser and again on the API.
+- Create a task with a title and a description; the API validates every payload with Zod.
 - Mark a task as done, delete it.
 - Cache-driven UI: every mutation invalidates the `tasks` query, so the list always reflects the server.
 - Clear API errors: `400` with the Zod issues, `404` for unknown ids.
@@ -34,7 +34,7 @@ A small full-stack task manager for an internal team, written as a technical tes
 
 | | |
 |---|---|
-| Web | React 19, TypeScript, Vite, TanStack Query, React Hook Form, Zod |
+| Web | React 19, TypeScript, Vite, TanStack Query |
 | API | Node.js, Express 5, TypeScript, Zod |
 | Storage | In-memory (by design for the test — see [Next steps](#next-steps)) |
 | Tooling | ESLint, `tsc --noEmit`, GitHub Actions |
@@ -44,7 +44,7 @@ A small full-stack task manager for an internal team, written as a technical tes
 ```mermaid
 flowchart LR
   subgraph Web["task-manager-frontend"]
-    F["TaskForm<br/>React Hook Form + Zod"] --> Q["TanStack Query<br/>cache · mutations"]
+    F["TaskForm"] --> Q["TanStack Query<br/>cache · mutations"]
     L["TaskList"] --> Q
   end
   Q -- "HTTP / JSON" --> R["Express router<br/>/tasks"]
@@ -103,7 +103,7 @@ npm run dev
 ## Next steps
 
 - Persist tasks (SQLite or PostgreSQL) behind the existing service interface.
-- Share the Zod schemas from a single package instead of two copies.
+- Wire the existing client-side Zod schema (`taskFormSchema`) into the form and share it with the API.
 - API tests with Supertest and component tests with Vitest + Testing Library.
 - Authentication and per-user boards.
 
