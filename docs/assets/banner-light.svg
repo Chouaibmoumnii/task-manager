@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="Task Manager — One schema language, end to end: Zod on the client and the API.">
-<title>Task Manager — One schema language, end to end: Zod on the client and the API.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="Task Manager — Strict TypeScript end to end, Zod at the API boundary.">
+<title>Task Manager — Strict TypeScript end to end, Zod at the API boundary.</title>
 <defs>
   <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#D4D4D8"/></pattern>
   <radialGradient id="fade" cx="72%" cy="40%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -29,7 +29,7 @@
 <g transform="translate(88 0)">
   <text class="mono in" x="0" y="128" font-size="15" letter-spacing="2" fill="#52525B">FULL-STACK · TYPESCRIPT</text>
   <text class="in d1" x="-3" y="200" font-size="68" font-weight="600" letter-spacing="-2.4" fill="#09090B">Task Manager</text>
-  <text class="in d2" x="0" y="248" font-size="23" letter-spacing="-.3" fill="#52525B">One schema language, end to end: Zod on the client and the API.</text>
-  <text class="mono in d3" x="0" y="374" font-size="14" fill="#52525B">react · tanstack-query · react-hook-form · zod · express<tspan class="caret" fill="#0284C7"> ▍</tspan></text>
+  <text class="in d2" x="0" y="248" font-size="23" letter-spacing="-.3" fill="#52525B">Strict TypeScript end to end, Zod at the API boundary.</text>
+  <text class="mono in d3" x="0" y="374" font-size="14" fill="#52525B">react · tanstack-query · express · zod<tspan class="caret" fill="#0284C7"> ▍</tspan></text>
 </g>
 </svg>
